@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orçamento - Oficina Mecânica Premium</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Orçamento de Serviços</h1>
+
+    <!-- Dados do veículo -->
+    <section class="dados-veiculo">
+      <label>Seguradora:</label>
+      <input type="text" id="seguradora" placeholder="Nome da Seguradora">
+
+      <label>Placa:</label>
+      <input type="text" id="placa" placeholder="ABC-1234">
+
+      <label>Marca:</label>
+      <input type="text" id="marca">
+
+      <label>Modelo:</label>
+      <input type="text" id="modelo">
+
+      <label>Ano:</label>
+      <input type="number" id="ano">
+    </section>
+
+    <!-- Serviços -->
+    <section class="servicos">
+      <h2>Serviços / Peças</h2>
+      <div class="linha-servico">
+        <input type="text" id="descricao" placeholder="Descrição do serviço">
+        <input type="number" id="valor" placeholder="Valor (R$)">
+        <button id="adicionar">Adicionar</button>
+      </div>
+
+      <table id="tabelaServicos">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Valor (R$)</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="total">
+        <h3>Total: R$ <span id="total">0.00</span></h3>
+      </div>
+    </section>
+
+    <button id="gerarOrcamento">Gerar PDF</button>
+  </div>
+
+  <!-- Modelo do PDF -->
+  <div id="pdfArea" class="pdf-modelo" style="display:none;">
+    <div class="cabecalho">
+      <img src="https://i.imgur.com/lTQZ8fH.png" alt="Logo" class="logo">
+      <div>
+        <h2>Oficina Mecânica Premium</h2>
+        <p>Rua Exemplo, 123 - Canoas/RS</p>
+        <p>Telefone: (51) 99999-0000</p>
+      </div>
+    </div>
+    <hr>
+    <h3>Orçamento de Serviços</h3>
+    <p><strong>Seguradora:</strong> <span id="pdfSeguradora"></span></p>
+    <p><strong>Veículo:</strong> <span id="pdfVeiculo"></span></p>
+    <p><strong>Placa:</strong> <span id="pdfPlaca"></span></p>
+
+    <table id="pdfTabela">
+      <thead>
+        <tr>
+          <th>Serviço / Peça</th>
+          <th>Valor (R$)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3 class="pdfTotal">Total: R$ <span id="pdfTotal"></span></h3>
+
+    <div class="rodape">
+      <p>Obrigado pela preferência!<br>
+      Orçamento válido por 7 dias.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
